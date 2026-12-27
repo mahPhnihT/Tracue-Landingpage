@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tracue — Find the customers your product was built for</title>
-<meta name="description" content="Tracue is the go-to-market intelligence platform for product teams: discover companies and decision-makers, verify every email, and reach the customers your product was built for. Launching March 2027.">
+<meta name="description" content="Tracue shows you US companies with a reason to buy now, who to contact, and helps you write the first email.">
 <meta property="og:title" content="Tracue — Find the customers your product was built for">
-<meta property="og:description" content="Discover, verify and reach your ideal customers. Pre-launch — v1.0 ships March 2027. Join the waitlist.">
+<meta property="og:description" content="Hiring, funding, new leaders and more: see who is ready to buy, reach the right person, send a first email with a reason. Now in beta.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tracue.com/">
 <meta name="theme-color" content="#080D10">
@@ -226,11 +226,11 @@ button,input,select{font:inherit;color:inherit}
 .status{display:inline-block;margin-top:14px;font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;font-family:var(--display);padding:5px 10px;border-radius:100px;background:rgba(8,13,16,.05);color:var(--slate)}
 .done .status{background:rgba(255,122,0,.12);color:#C25A00}
 .now .status{background:var(--ink);color:#fff}
-.phase.launch{background:var(--ink);color:#fff;border-radius:12px;padding:52px 18px 22px;margin-top:-0px}
-.phase.launch::before{left:18px;background:var(--ink);border-color:var(--accent)}
-.phase.launch ul{color:var(--muted-dark)}
-.phase.launch .when{color:var(--accent)}
-.phase.launch .status{background:var(--accent);color:#fff}
+.phase.v1{background:var(--ink);color:#fff;border-radius:12px;padding:52px 18px 22px;margin-top:-0px}
+.phase.v1::before{left:18px;background:var(--ink);border-color:var(--accent)}
+.phase.v1 ul{color:var(--muted-dark)}
+.phase.v1 .when{color:var(--accent)}
+.phase.v1 .status{background:var(--accent);color:#fff}
 
 /* compare */
 .compare{padding:0 0 140px}
@@ -275,10 +275,10 @@ details p{padding:0 50px 28px 0;color:var(--muted-light);font-size:16px;line-hei
 .cta-in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
 .cta .h-xl{max-width:12ch;margin:26px 0 22px}
 .cta-sub{max-width:560px;color:var(--muted-dark);font-size:18px}
-form.wl{margin-top:44px;display:grid;grid-template-columns:1fr 1fr auto;gap:10px;width:100%;max-width:760px;padding:8px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line-dark)}
-form.wl input{height:52px;padding:0 18px;border-radius:8px;border:1px solid transparent;background:rgba(255,255,255,.05);outline:none;min-width:0;transition:border-color .2s}
-form.wl input::placeholder{color:var(--muted-dark-2)}
-form.wl input:focus{border-color:var(--accent)}
+form.req{margin-top:44px;display:grid;grid-template-columns:1fr 1fr auto;gap:10px;width:100%;max-width:760px;padding:8px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line-dark)}
+form.req input{height:52px;padding:0 18px;border-radius:8px;border:1px solid transparent;background:rgba(255,255,255,.05);outline:none;min-width:0;transition:border-color .2s}
+form.req input::placeholder{color:var(--muted-dark-2)}
+form.req input:focus{border-color:var(--accent)}
 .form-note{margin-top:16px;font-size:13px;color:var(--muted-dark-2);min-height:20px}
 .form-note.ok{color:var(--ok)}
 
@@ -336,12 +336,60 @@ footer{background:var(--ink);padding:80px 0 40px;border-top:1px solid var(--line
   .pain{grid-template-columns:1fr;gap:16px}
   .trow{grid-template-columns:1fr;gap:8px}
   .trow.th{display:none}
-  form.wl{grid-template-columns:1fr}
+  form.req{grid-template-columns:1fr}
   .foot{grid-template-columns:1fr 1fr}
   .foot>div:first-child{grid-column:1/-1}
   .perk{flex-direction:column;gap:8px}
   .btn{height:48px;padding:0 18px}
   .hero-cta .btn{flex:1;justify-content:center}
+}
+.nav-cta{display:flex;gap:10px}
+.cta-note{margin-top:14px;font-size:13px;color:var(--muted-dark)}
+.cta-go{margin-top:44px}
+[hidden]{display:none!important}
+.mock-note{margin-top:14px;text-align:center;font-size:13px;color:var(--muted-dark-2)}
+@media (max-width:1150px){.nav-links{gap:20px}}
+@media (max-width:900px){.nav-cta{display:none}}
+@media (prefers-reduced-motion:reduce){.mock .row{opacity:1;transform:none}}
+.pricing{padding:0 0 140px}
+.step-grid.plans{grid-template-columns:repeat(4,1fr);gap:16px}
+.plans .step{padding:28px 24px}
+.plans .btn{padding:0 16px}
+.plan li.inc{padding-left:0;font-weight:600}
+.plan li.inc::before{content:none}
+@media (max-width:1100px){.step-grid.plans{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.step-grid.plans{grid-template-columns:1fr}}
+.found-r .label{color:var(--muted-dark)}
+.co small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:900px){
+  .row{grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) 48px;gap:8px}
+  .row .sig{display:block}
+  .row>:nth-child(4){display:none}
+  .row .sig .chip{font-size:11px;padding:4px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .row .score{font-size:12px;white-space:nowrap}
+  .row .co small{display:none}
+}
+.spec li,.plan li{position:relative;padding-left:22px}
+.spec li::before,.plan li::before{position:absolute;left:0;margin:0}
+@media (min-width:1101px){.phases{grid-template-columns:repeat(7,1fr);gap:12px}.phase.v1{padding-left:12px;padding-right:12px}.phase.v1::before{left:12px}.phase h4{font-size:20px}}
+.light .step.dark .label{color:var(--muted-dark)}
+.pricing .sec-head .h-l{max-width:18ch}
+.step.plan{min-height:0}
+.plan .amt{font-family:var(--display);font-size:56px;font-weight:400;letter-spacing:-.04em;line-height:1;margin:24px 0 14px}
+.plan .amt small{font-size:16px;letter-spacing:0;margin-left:6px;opacity:.6}
+.plan ul{list-style:none;margin:22px 0 30px;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.plan li::before{content:"✓";color:var(--accent);margin-right:10px}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.price-note{margin-top:28px;font-size:14px;color:var(--muted-light);max-width:760px}
+.price-note a{text-decoration:underline}
+.nav-links{gap:28px}
+@media (min-width:901px) and (max-width:1150px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .nav-cta{margin-left:auto;margin-right:12px}
+  .mobile-menu{position:fixed;inset:76px 0 auto 0;z-index:49;background:var(--ink);border-bottom:1px solid var(--line-dark);padding:10px var(--gutter) 24px;flex-direction:column}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{padding:16px 0;border-bottom:1px solid var(--line-dark)}
 }
 </style>
 </head>
@@ -355,23 +403,27 @@ footer{background:var(--ink);padding:80px 0 40px;border-top:1px solid var(--line
       tracue
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#platform">Platform</a>
-      <a href="#engine">Data engine</a>
+      <a href="#what">What you get</a>
+      <a href="#engine">Under the hood</a>
       <a href="#roadmap">Roadmap</a>
-      <a href="#founding">Early access</a>
+      <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a href="#waitlist" class="btn btn-white">Join waitlist <span class="arr">→</span></a>
+    <div class="nav-cta">
+      <a href="https://app.tracue.com/login" class="btn btn-ghost">Sign in</a>
+      <a data-cta class="btn btn-white"></a>
+    </div>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
   </div>
 </header>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#platform">Platform</a>
-  <a href="#engine">Data engine</a>
-  <a href="#roadmap">Roadmap</a>
-  <a href="#founding">Early access</a>
-  <a href="#faq">FAQ</a>
-  <a href="#waitlist" class="btn btn-white">Join waitlist →</a>
+      <a href="#what">What you get</a>
+      <a href="#engine">Under the hood</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+  <a href="https://app.tracue.com/login">Sign in</a>
+  <a data-cta class="btn btn-white"></a>
 </div>
 
 <main id="top">
@@ -380,113 +432,105 @@ footer{background:var(--ink);padding:80px 0 40px;border-top:1px solid var(--line
 <section class="hero">
   <canvas id="signal" aria-hidden="true"></canvas>
   <div class="wrap">
-    <span class="pill label"><span class="dot"></span>Pre-launch · v1.0 ships March 2027</span>
+    <span class="pill label"><span class="dot"></span>Now in beta</span>
     <h1 class="h-xl">Find the customers your product was <em>built for.</em></h1>
-    <p class="hero-sub">Tracue is the go-to-market intelligence layer for teams that build products. We turn the noisy public web into a clean, verified map of companies and decision-makers — so you stop guessing who to sell to and start talking to them.</p>
+    <p class="hero-sub">A cold list can't tell you who needs you this week. Tracue can: US companies that just posted a job, raised money or brought in a new leader, the person to write to, and a first email built on what actually happened.</p>
     <div class="hero-cta">
-      <a href="#waitlist" class="btn btn-white">Get early access <span class="arr">→</span></a>
-      <a href="#roadmap" class="btn btn-ghost">See the roadmap</a>
+      <a data-cta class="btn btn-white"></a>
+      <a href="#how" class="btn btn-ghost">See how it works</a>
     </div>
+    <p class="cta-note" data-closed>We send your account within 1 business day.</p>
 
-    <div class="mock" id="mock" aria-label="Preview of the Tracue app (concept)">
-      <div class="mock-bar"><i></i><i></i><i></i><span class="url">app.tracue.com / discover</span></div>
+    <div class="mock" id="mock" aria-label="Preview of the Tracue app with example data">
+      <div class="mock-bar"><i></i><i></i><i></i><span class="url">app.tracue.com / scan</span></div>
       <div class="mock-body">
         <aside class="mock-side">
           <div class="lab">Workspace</div>
-          <a class="on"><b></b>Discover</a>
-          <a><b></b>Lists</a>
-          <a><b></b>Signals</a>
-          <a><b></b>Sequences</a>
-          <div class="lab">Saved ICPs</div>
-          <a><b></b>SaaS · SEA · Series A</a>
-          <a><b></b>Fintech · hiring eng</a>
-          <a><b></b>E-com · Shopify Plus</a>
+          <a class="on"><b></b>Scan signals</a>
+          <a><b></b>Scan results</a>
+          <a><b></b>Company matches</a>
+          <a><b></b>My lists</a>
+          <div class="lab">Your scans</div>
+          <a><b></b>SaaS · Texas · funded</a>
+          <a><b></b>Hiring sales reps</a>
+          <a><b></b>Florida · new firms</a>
         </aside>
         <div class="mock-main">
           <div class="query">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <span class="chip">B2B SaaS</span><span class="chip">Southeast Asia</span><span class="chip">50–500 employees</span><span class="chip o">Hiring engineers</span><span id="typed"></span><span class="caret"></span>
+            <span class="chip">United States</span><span class="chip o">Last 30 days</span><span id="typed"></span><span class="caret"></span>
           </div>
-          <div class="mock-meta"><span><b style="color:#fff">2,318</b> companies · <b style="color:#fff">9,746</b> verified contacts</span><span class="chip g">● Live</span></div>
+          <div class="mock-meta"><span><b style="color:#fff">13</b> companies · example data</span></div>
           <div class="rows">
-            <div class="row head"><span>Company</span><span class="person">Decision-maker</span><span class="sig">Signal</span><span>Email</span><span style="text-align:right">Fit</span></div>
-            <div class="row" style="transition-delay:.1s"><div class="co"><i style="background:#3B5BDB">N</i><span>Northwind Labs<small>northwind.io</small></span></div><div class="person">Linh Tran<small>VP Engineering</small></div><div class="sig"><span class="chip o">Raised Series A</span></div><div><span class="chip g">✓ Verified</span></div><div class="score hi">96</div></div>
-            <div class="row" style="transition-delay:.2s"><div class="co"><i style="background:#0CA678">K</i><span>Kestrel Pay<small>kestrelpay.com</small></span></div><div class="person">Arjun Mehta<small>Head of Product</small></div><div class="sig"><span class="chip o">Hiring 12 eng</span></div><div><span class="chip g">✓ Verified</span></div><div class="score hi">93</div></div>
-            <div class="row" style="transition-delay:.3s"><div class="co"><i style="background:#E8590C">O</i><span>Orbit Commerce<small>orbitcommerce.co</small></span></div><div class="person">Mai Nguyen<small>CTO</small></div><div class="sig"><span class="chip">New CTO · 30d</span></div><div><span class="chip g">✓ Verified</span></div><div class="score">88</div></div>
-            <div class="row" style="transition-delay:.4s"><div class="co"><i style="background:#7048E8">L</i><span>Lumen Health<small>lumenhealth.app</small></span></div><div class="person">Daniel Koh<small>COO</small></div><div class="sig"><span class="chip">Stack: HubSpot</span></div><div><span class="chip">◐ Catch-all</span></div><div class="score">81</div></div>
+            <div class="row head"><span>Company</span><span class="person">Decision-maker</span><span class="sig">Signal</span><span>Email</span><span style="text-align:right">Date</span></div>
+            <div class="row" style="transition-delay:.1s"><div class="co"><i style="background:#3B5BDB">B</i><span>Bluestem Logistics<small>bluestemlogistics.example</small></span></div><div class="person">Dana Whitfield<small>VP Sales</small></div><div class="sig"><span class="chip o">Hiring sales reps</span></div><div><span class="chip g">✓ Verified</span></div><div class="score hi">24 Dec</div></div>
+            <div class="row" style="transition-delay:.2s"><div class="co"><i style="background:#0CA678">J</i><span>Juniper Analytics<small>juniperanalytics.example</small></span></div><div class="person">Grace Okafor<small>COO</small></div><div class="sig"><span class="chip o">Raised $12M</span></div><div><span class="chip g">✓ Verified</span></div><div class="score hi">23 Dec</div></div>
+            <div class="row" style="transition-delay:.3s"><div class="co"><i style="background:#E8590C">L</i><span>Lantern Supply<small>lanternsupply.example</small></span></div><div class="person">Lena Brooks<small>Chief Revenue Officer</small></div><div class="sig"><span class="chip">New leader</span></div><div><span class="chip g">✓ Verified</span></div><div class="score">22 Dec</div></div>
+            <div class="row" style="transition-delay:.4s"><div class="co"><i style="background:#7048E8">P</i><span>Palmetto Coast Marine<small>palmettocoast.example</small></span></div><div class="person">Andrea Villanueva<small>Owner</small></div><div class="sig"><span class="chip">New business</span></div><div><span class="chip g">✓ Verified</span></div><div class="score">21 Dec</div></div>
           </div>
         </div>
       </div>
     </div>
+    <p class="mock-note">Example data. The companies and people shown are made up.</p>
   </div>
 </section>
 
 <!-- INTRO + NUMBERS (dark) -->
-<section class="intro">
+<section class="intro" id="why">
   <div class="wrap">
     <div class="intro-grid reveal">
       <span class="label">Why we exist</span>
-      <p class="h-m">Great products die quietly — not because they're bad, but because they never reach the people who need them. Tracue is a startup founded in August 2026 to fix that: one platform to <span class="accent">discover, verify and reach</span> your ideal customers, built for teams that would rather ship than scrape spreadsheets.</p>
+      <p class="h-m">Great products die quietly, not because they're bad, but because they never reach the people who need them. Tracue was founded in August 2026 to fix that: <span class="accent">know who to contact, and why now</span>, without a week of tabs and spreadsheets.</p>
     </div>
     <div class="backed reveal">
-      <span class="label">Designed to plug into the stack you already use</span>
-      <div class="chips-row">
-        <div>HubSpot<small>CRM sync · planned</small></div>
-        <div>Salesforce<small>CRM sync · planned</small></div>
-        <div>Gmail &amp; Outlook<small>Outreach · planned</small></div>
-        <div>Slack<small>Signal alerts · planned</small></div>
-        <div>Zapier &amp; Make<small>Automation · planned</small></div>
-        <div>Google Sheets<small>Export · planned</small></div>
-        <div>REST API<small>Enrichment · alpha</small></div>
-        <div>Chrome<small>Extension · beta</small></div>
-      </div>
+      <span class="label">Works with the mailbox you already use</span>
+      <div class="chips-row"><div>Gmail<small>App password</small></div><div>Outlook<small>Send from your address</small></div><div>Zoho Mail<small>App password</small></div><div>Yahoo Mail<small>App password</small></div><div>iCloud Mail<small>App password</small></div><div>Fastmail<small>App password</small></div><div>Any IMAP mailbox<small>Your own domain</small></div><div>CSV<small>Export your lists</small></div></div>
     </div>
   </div>
 </section>
 <section class="numbers">
   <div class="wrap reveal">
-    <span class="label">Tracue at launch — what we're building toward</span>
+    <span class="label">Quality over volume</span>
     <div class="num-grid">
-      <div class="num"><strong data-count="250" data-suffix="M+">0</strong><p>company &amp; contact records in the index</p></div>
-      <div class="num"><strong data-count="98" data-suffix="%">0</strong><p>deliverability target on verified emails</p></div>
-      <div class="num"><strong data-count="60" data-suffix="+">0</strong><p>buying signals tracked — hiring, funding, tech stack, leadership moves</p></div>
-      <div class="num"><strong data-count="30" data-suffix=" days">0</strong><p>maximum age of any verified record before it is re-checked</p></div>
+      <div class="num"><strong data-count="7">0</strong><p>buying signals, from a new job post to a public tender</p></div>
+      <div class="num"><strong data-count="1">0</strong><p>sentence is all it takes to start a scan</p></div>
+      <div class="num"><strong data-count="5">0</strong><p>steps from raw public data to a company you can write to</p></div>
+      <div class="num"><strong data-count="0">0</strong><p>annual contracts: pay monthly, cancel any month</p></div>
     </div>
-    <p class="footnote">* Launch targets for v1.0 (March 2027). We'll publish real numbers as we hit them.</p>
   </div>
 </section>
 
 <!-- PAINS (light) -->
-<section class="light pains" id="why">
+<section class="light pains">
   <div class="wrap">
     <div class="sec-head reveal">
       <h2 class="h-l">Sound familiar?</h2>
-      <p class="muted">We talked to founders, product leads and sales teams before writing a line of code. The same four problems came up every time.</p>
+      <p class="muted">Four ways outreach goes wrong, and what you do instead with Tracue.</p>
     </div>
 
     <div class="pain reveal">
-      <p class="q">You've built something great — but your pipeline is empty?</p>
+      <p class="q">You've built something great, but your pipeline is empty?</p>
       <div>
-        <p class="a">Describe your ideal customer in plain language. Tracue maps it to <b>every matching company and the exact people who make the decision</b> — filtered by industry, size, stack, region and live buying signals.</p>
-        <a href="#platform" class="btn btn-peach">Discover accounts <span class="arr">→</span></a>
+        <p class="a">Start with companies that have <b>a reason to buy, and a date on it</b>. “Posted a job for a Sales Representative on 24 Dec.” “Announced a Series A in December.” You open the week with names and reasons, not a blank page.</p>
+        <a href="#what" class="btn btn-peach">See the signals <span class="arr">→</span></a>
       </div>
-      <div class="pain-vis"><span class="cap">Matching accounts found</span><span class="big">2,318</span><div class="bar"><i style="--w:78%"></i></div></div>
+      <div class="pain-vis"><span class="cap">A reason with a date</span><span class="big">24 Dec<span style="display:block;margin-top:8px;font-family:var(--text);font-size:15px;letter-spacing:0">hiring sales reps</span></span><div class="bar"><i style="--w:88%"></i></div></div>
     </div>
 
     <div class="pain reveal">
       <p class="q">Half your cold emails bounce before anyone reads them?</p>
       <div>
-        <p class="a">Every address is checked at the <b>domain, mail-server and mailbox level</b> before it ever reaches you — MX, SPF, DMARC, catch-all and disposable detection included. Protect your sender reputation by default.</p>
-        <a href="#engine" class="btn btn-peach">How we verify <span class="arr">→</span></a>
+        <p class="a">Tracue <b>checks the address before your email leaves</b>. If the mailbox doesn't exist, it isn't sent. That helps keep your sender name clean.</p>
+        <a href="#engine" class="btn btn-peach">How we check <span class="arr">→</span></a>
       </div>
-      <div class="pain-vis"><span class="cap">Bounce rate, before → after</span><span class="big">31% → <span class="accent">2%</span></span><div class="bar"><i style="--w:96%"></i></div></div>
+      <div class="pain-vis"><span class="cap">Before it is sent</span><span class="big">✓ Checked</span><div class="bar"><i style="--w:96%"></i></div></div>
     </div>
 
     <div class="pain reveal">
       <p class="q">Your data vendor costs more than your first engineer?</p>
       <div>
-        <p class="a">Legacy platforms lock you into annual, per-seat contracts. Tracue is <b>usage-based and starts free</b> — pay for the verified contacts you actually use, not for logins.</p>
-        <a href="#founding" class="btn btn-peach">Founding pricing <span class="arr">→</span></a>
+        <p class="a">No seats and no annual contract. <b>You pay in credits, for what you open</b>, and what you opened stays yours to read. Cancel any month.</p>
+        <a href="#faq" class="btn btn-peach">What are credits? <span class="arr">→</span></a>
       </div>
       <div class="pain-vis"><span class="cap">Contract lock-in</span><span class="big">0 <span style="font-size:20px">months</span></span><div class="bar"><i style="--w:12%"></i></div></div>
     </div>
@@ -494,45 +538,45 @@ footer{background:var(--ink);padding:80px 0 40px;border-top:1px solid var(--line
     <div class="pain reveal">
       <p class="q">Your CRM is a graveyard of stale contacts?</p>
       <div>
-        <p class="a">People change jobs; companies pivot. Tracue <b>continuously re-verifies and enriches</b> the records you already have and tells you the moment a champion moves or an account heats up.</p>
-        <a href="#platform" class="btn btn-peach">Keep data fresh <span class="arr">→</span></a>
+        <p class="a">Work from <b>what is happening now</b>: fresh job posts, funding rounds, new leaders and new businesses, each with its date. The person's email is looked up when you ask for it, not last year.</p>
+        <a href="#what" class="btn btn-peach">What you get <span class="arr">→</span></a>
       </div>
-      <div class="pain-vis"><span class="cap">Records refreshed this month</span><span class="big">100%</span><div class="bar"><i style="--w:100%"></i></div></div>
+      <div class="pain-vis"><span class="cap">Every signal</span><span class="big">Dated</span><div class="bar"><i style="--w:100%"></i></div></div>
     </div>
   </div>
 </section>
 
 <!-- PLATFORM -->
-<section class="light platform" id="platform">
+<section class="light platform" id="what">
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
         <span class="label">The platform</span>
-        <h2 class="h-l" style="margin-top:18px">Six modules. One source of truth for go-to-market.</h2>
+        <h2 class="h-l" style="margin-top:18px">Six tools. One job: your next customer.</h2>
       </div>
-      <p class="muted">Use the whole thing as your prospecting workspace, or plug single modules into your own product through the API.</p>
+      <p class="muted">From “who should I write to?” to a sent email, in one place.</p>
     </div>
     <div class="mods reveal">
-      <article class="mod"><span class="n">01</span><h3>Discover</h3><p>Natural-language search across companies and people. Build an ideal customer profile once, then let Tracue keep the list growing.</p><div class="tags"><span>ICP builder</span><span>Lookalikes</span><span>200+ filters</span></div></article>
-      <article class="mod"><span class="n">02</span><h3>Verify</h3><p>Real-time email and domain verification with a confidence score on every record. No more guessing whether an address is real.</p><div class="tags"><span>MX / SPF / DMARC</span><span>Catch-all</span><span>Bulk API</span></div></article>
-      <article class="mod"><span class="n">03</span><h3>Enrich</h3><p>Drop in a domain, a name or a whole CSV. Get back firmographics, technographics, roles and verified contact points in seconds.</p><div class="tags"><span>CSV</span><span>Webhook</span><span>Waterfall</span></div></article>
-      <article class="mod"><span class="n">04</span><h3>Signals</h3><p>Funding rounds, hiring spikes, leadership changes, new tech adopted. Know which accounts are ready to buy — this week, not last quarter.</p><div class="tags"><span>Hiring</span><span>Funding</span><span>Tech stack</span></div></article>
-      <article class="mod"><span class="n">05</span><h3>Engage</h3><span class="soon">Beta</span><p>Draft personal, relevant first messages with an AI copilot that actually knows the account, then send from your own inbox.</p><div class="tags"><span>AI copilot</span><span>Sequences</span><span>Deliverability</span></div></article>
-      <article class="mod"><span class="n">06</span><h3>Sync</h3><span class="soon">Beta</span><p>Two-way sync with your CRM and tools. Tracue becomes the always-fresh data layer underneath the workflow your team already runs.</p><div class="tags"><span>HubSpot</span><span>Salesforce</span><span>REST API</span></div></article>
+      <article class="mod"><span class="n">01</span><h3>Discover</h3><p>Type it the way you'd say it: “companies in Texas hiring sales reps”. Get the companies, not a filter maze.</p><div class="tags"><span>Plain English</span><span>US companies</span><span>Saved scans</span></div></article>
+      <article class="mod"><span class="n">02</span><h3>Verify</h3><p>No address gets your email without a check. Guessed patterns are tested before you see them.</p><div class="tags"><span>Mail-server check</span><span>Deliverability check</span><span>Stops dead addresses</span></div></article>
+      <article class="mod"><span class="n">03</span><h3>Understand</h3><p>A company brief in plain words: what they do, what they sell, who their customers are, how big they are.</p><div class="tags"><span>Company brief</span><span>Products</span><span>Size and location</span></div></article>
+      <article class="mod"><span class="n">04</span><h3>Signals</h3><p>Hiring, funding, new businesses, new leaders, new locations, a new name or website. Plus open US government bids for software and IT work.</p><div class="tags"><span>Hiring</span><span>Funding</span><span>Public tenders</span></div></article>
+      <article class="mod"><span class="n">05</span><h3>Engage</h3><span class="soon">Beta</span><p>AI drafts the first email from what happened at that company. You edit, you send, from your own mailbox.</p><div class="tags"><span>AI draft</span><span>Your mailbox</span><span>Follow-up reminders</span></div></article>
+      <article class="mod"><span class="n">06</span><h3>Lists</h3><span class="soon">Beta</span><p>Keep companies and people in your own lists, mark who you've contacted, and take the list with you.</p><div class="tags"><span>My lists</span><span>Contacted</span><span>CSV export</span></div></article>
     </div>
   </div>
 </section>
 
 <!-- STEPS -->
-<section class="light steps">
+<section class="light steps" id="how">
   <div class="wrap">
     <div class="sec-head reveal">
       <h2 class="h-l">From “who should we sell to?” to a booked call.</h2>
     </div>
     <div class="step-grid reveal">
-      <div class="step"><span class="k">1</span><h3>Describe your customer</h3><p>“Seed-to-Series B fintechs in Southeast Asia that just started hiring backend engineers.” That's the whole query.</p></div>
-      <div class="step"><span class="k">2</span><h3>Tracue does the digging</h3><p>We find the accounts, identify the decision-makers, clean the data and verify every contact point — in minutes, not weeks.</p></div>
-      <div class="step dark"><span class="k">3</span><h3>Reach out with context</h3><p>Send from your inbox, push to your CRM, or pipe it into your product. Every lead arrives with the reason it's a fit.</p></div>
+      <div class="step"><span class="k">1</span><h3>Describe your customer</h3><p>“US software companies that just started hiring sales reps.” That's the whole query.</p></div>
+      <div class="step"><span class="k">2</span><h3>Tracue does the digging</h3><p>It finds companies with a matching signal, tells you what happened and when, and finds the person to write to.</p></div>
+      <div class="step dark"><span class="k">3</span><h3>Reach out with context</h3><p>Open the draft, make it sound like you, and send it from your own inbox. Your first line is about them, not about you.</p></div>
     </div>
   </div>
 </section>
@@ -545,20 +589,20 @@ footer{background:var(--ink);padding:80px 0 40px;border-top:1px solid var(--line
         <span class="label">Under the hood</span>
         <h2 class="h-l" style="margin-top:18px">A data engine built for <span class="accent">accuracy</span>, not volume.</h2>
       </div>
-      <p class="muted">Most data vendors sell you a big number. We'd rather sell you a true one. Every record flows through the same pipeline before it reaches your screen.</p>
+      <p class="muted">A big number is easy to sell. A reason you can act on is harder. Here are the five steps behind each one.</p>
     </div>
     <div class="pipe reveal">
       <span class="packet"></span><span class="packet"></span><span class="packet"></span>
-      <div class="stage"><div class="o"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h4>Collect</h4><p>Public web, registries and partner sources, gathered responsibly.</p></div>
-      <div class="stage"><div class="o"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></div><h4>Clean</h4><p>De-duplicate, normalise and resolve entities from raw to clean.</p></div>
-      <div class="stage"><div class="o"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h4>Verify</h4><p>Domain and mailbox checks with a confidence score per record.</p></div>
-      <div class="stage"><div class="o"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h4>Score</h4><p>Match each account to your ICP and rank by buying signals.</p></div>
-      <div class="stage"><div class="o"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h4>Deliver</h4><p>App, CSV, CRM or API — wherever your team works.</p></div>
+      <div class="stage"><div class="o"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h4>Collect</h4><p>Company websites, job boards, public filings, state business registries, government tender sites, news and an open company dataset.</p></div>
+      <div class="stage"><div class="o"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></div><h4>Clean</h4><p>Duplicates merged, names and places normalised, junk pages and stale postings taken out.</p></div>
+      <div class="stage"><div class="o"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h4>Verify</h4><p>Mail server checked; addresses worked out from a company's pattern go through a deliverability check before you see them.</p></div>
+      <div class="stage"><div class="o"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h4>Match</h4><p>Companies are matched to what you asked for: signal, place, role.</p></div>
+      <div class="stage"><div class="o"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h4>Deliver</h4><p>In the app, in your lists, as CSV, and as a draft in your own mailbox flow.</p></div>
     </div>
     <div class="specs reveal">
-      <div class="spec"><span class="label">Accuracy</span><h5>Verified or flagged. Never guessed.</h5><p>Each contact carries a status and a confidence score, so you decide what's safe to send.</p><ul><li>Catch-all &amp; disposable detection</li><li>Role vs. personal inbox tagging</li><li>Re-verification on a rolling schedule</li></ul></div>
-      <div class="spec"><span class="label">Privacy</span><h5>Compliance designed in, not bolted on.</h5><p>Built around data-protection principles from day one, with clear sourcing and easy opt-out.</p><ul><li>GDPR / CCPA-ready workflows</li><li>Public opt-out &amp; suppression lists</li><li>Data sourcing transparency</li></ul></div>
-      <div class="spec"><span class="label">Developers</span><h5>An API you'll actually enjoy.</h5><p>The same engine that powers the app, available to embed directly into your own product.</p><ul><li>REST + webhooks</li><li>Bulk jobs with progress callbacks</li><li>SDKs for JS &amp; Python (planned)</li></ul></div>
+      <div class="spec"><span class="label">Accuracy</span><h5>Checked before it counts.</h5><p>Every line in a company brief is checked against its source. If we can't support it, we leave it out.</p><ul><li>Deliverability check</li><li>Dead addresses stopped before sending</li><li>Job posts older than 6 months are left out</li></ul></div>
+      <div class="spec"><span class="label">Privacy</span><h5>Work contacts only. Easy to opt out.</h5><p>Names, job titles and work emails, from public sources.</p><ul><li>Unsubscribe line in every email</li><li>Do-not-contact list enforced on every send</li><li>Anyone can ask to be removed</li></ul></div>
+      <div class="spec"><span class="label">Your workflow</span><h5>It stays yours.</h5><p>Send from your address, get replies in your inbox.</p><ul><li>Your own mailbox</li><li>Daily sending limit that protects your domain (30 by default, 50 at most)</li><li>CSV export on paid plans</li></ul></div>
     </div>
   </div>
 </section>
@@ -569,19 +613,20 @@ footer{background:var(--ink);padding:80px 0 40px;border-top:1px solid var(--line
     <div class="sec-head reveal">
       <div>
         <span class="label">Roadmap</span>
-        <h2 class="h-l" style="margin-top:18px">Building in public. Shipping March 2027.</h2>
+        <h2 class="h-l" style="margin-top:18px">Building in public.</h2>
       </div>
-      <p class="muted">Here's exactly where we are and where we're going. We'll keep this page honest as we move.</p>
+      <p class="muted">Where we are and where we're going.</p>
     </div>
     <div class="track reveal">
-      <div class="track-line"><i style="--progress:32%"></i></div>
+      <div class="track-line"><i style="--progress:31%"></i></div>
       <div class="phases">
         <div class="phase done"><span class="when">Aug 2026</span><h4>Day zero</h4><ul><li>Tracue founded</li><li>Customer discovery interviews</li><li>Architecture &amp; data strategy</li></ul><span class="status">Done</span></div>
-        <div class="phase now"><span class="when">Sep – Nov 2026</span><h4>Data foundation</h4><ul><li>Raw → clean data pipeline</li><li>Domain &amp; email verification engine</li><li>Local trials on sample cohorts</li></ul><span class="status">In progress</span></div>
-        <div class="phase"><span class="when">Dec 2026</span><h4>Private alpha</h4><ul><li>First design partners onboard</li><li>Discover &amp; Verify in the app</li><li>Enrichment API v0</li></ul><span class="status">Next</span></div>
-        <div class="phase"><span class="when">Jan – Feb 2027</span><h4>Closed beta</h4><ul><li>Signals &amp; ICP scoring</li><li>HubSpot / Salesforce sync</li><li>Chrome extension, usage pricing</li></ul><span class="status">Planned</span></div>
-        <div class="phase launch"><span class="when">March 2027</span><h4>Public launch — v1.0</h4><ul><li>Open sign-up &amp; free tier</li><li>Full platform + public API</li><li>Founding members go live</li></ul><span class="status">Launch</span></div>
-        <div class="phase"><span class="when">Q2 – Q4 2027</span><h4>Beyond v1</h4><ul><li>AI outreach copilot (Engage)</li><li>Intent data &amp; account alerts</li><li>Integrations marketplace, global expansion</li></ul><span class="status">Vision</span></div>
+        <div class="phase done"><span class="when">Sep – Nov 2026</span><h4>Data foundation</h4><ul><li>US company database</li><li>Email checking engine</li><li>Raw → clean data pipeline</li></ul><span class="status">Done</span></div>
+        <div class="phase now"><span class="when">Dec 2026</span><h4>Beta</h4><ul><li>Signals</li><li>Company Brief</li><li>First email drafts</li><li>Public tenders</li></ul><span class="status">Now</span></div>
+        <div class="phase v1"><span class="when">Jan 2027</span><h4>Open sign-up</h4><ul><li>Create an account on your own</li></ul><span class="status">Next</span></div>
+        <div class="phase"><span class="when">Early 2027</span><h4>Paid plans</h4><ul><li>Monthly plans and extra credits</li></ul><span class="status">Planned</span></div>
+        <div class="phase"><span class="when">Later</span><h4>Grow</h4><ul><li>More signal sources and states</li><li>Team accounts</li><li>HubSpot &amp; Salesforce connection</li></ul><span class="status">Planned</span></div>
+        <div class="phase"><span class="when">Beyond</span><h4>Outside the US</h4><ul><li>Signals for companies in more countries</li></ul><span class="status">Vision</span></div>
       </div>
     </div>
   </div>
@@ -590,39 +635,59 @@ footer{background:var(--ink);padding:80px 0 40px;border-top:1px solid var(--line
 <!-- COMPARE -->
 <section class="light compare">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 class="h-l">Why not just buy another database?</h2><p class="muted">Because a list was never the goal. Reaching the right customer is.</p></div>
+    <div class="sec-head reveal"><h2 class="h-l">Why not just buy another database?</h2><p class="muted">Because a list tells you who exists. It doesn't tell you who to write to today.</p></div>
     <div class="table reveal">
-      <div class="trow th"><span></span><span>Legacy data vendors</span><span>Tracue</span></div>
-      <div class="trow"><span class="k">Pricing</span><span class="old">Annual contracts, per-seat, sales call required</span><span class="new">Usage-based, starts free, cancel any time</span></div>
-      <div class="trow"><span class="k">Freshness</span><span class="old">Bulk refresh every few months</span><span class="new">Rolling re-verification, records never older than 30 days</span></div>
-      <div class="trow"><span class="k">Accuracy</span><span class="old">“Valid” means “we guessed the pattern”</span><span class="new">Domain + mailbox checks with a confidence score on every record</span></div>
-      <div class="trow"><span class="k">Coverage</span><span class="old">Strong in the US, thin elsewhere</span><span class="new">Built global-first, with deep coverage of Southeast Asia</span></div>
-      <div class="trow"><span class="k">Time to value</span><span class="old">Weeks of onboarding and training</span><span class="new">Type a sentence, get a verified list in minutes</span></div>
+      <div class="trow th"><span></span><span>A static list</span><span>Tracue</span></div>
+      <div class="trow"><span class="k">Where you start</span><span class="old">Thousands of names that match a filter</span><span class="new">Companies where something just happened</span></div>
+      <div class="trow"><span class="k">Why write now</span><span class="old">You have to find out yourself</span><span class="new">What happened, with the date</span></div>
+      <div class="trow"><span class="k">Before you write</span><span class="old">A name and a title</span><span class="new">A brief of the company and the person to write to</span></div>
+      <div class="trow"><span class="k">The first email</span><span class="old">A template</span><span class="new">A draft built from that company's news, yours to edit</span></div>
+      <div class="trow"><span class="k">Paying</span><span class="old">You pay for the list</span><span class="new">Credits for what you open</span></div>
     </div>
   </div>
 </section>
 
-<!-- FOUNDING MEMBERS -->
+<!-- PRICING -->
+<section class="light pricing" id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="label">Pricing</span>
+        <h2 class="h-l" style="margin-top:18px">Start free. Pay monthly. Cancel any time.</h2>
+      </div>
+      <p class="muted">Every plan gets the same signals and the same AI. Plans differ only in how much you can do. Paid plans open in early 2027.</p>
+    </div>
+    <div class="step-grid plans reveal">
+      <div class="step plan"><span class="label">Free</span><div class="amt">$0<small></small></div><p>Try Tracue on your own market. No card needed.</p><ul><li>Free credits to start</li><li>All seven signal types</li><li>Company brief and AI drafts</li><li>Send from your own mailbox</li></ul><a data-cta class="btn btn-ink"></a></div>
+      <div class="step plan"><span class="label">Starter</span><div class="amt">$39<small>/ month</small></div><p>For a founder doing their own selling.</p><ul><li class="inc">Everything in Free, plus:</li><li>4,000 credits every month</li><li>About 200 new companies a month</li><li>1 sending mailbox</li><li>CSV export, 500 rows a month</li></ul><a data-cta class="btn btn-ink"></a></div>
+      <div class="step plan dark"><span class="label">Growth</span><div class="amt">$89<small>/ month</small></div><p>For a small team that sells every week.</p><ul><li class="inc">All of Starter, higher limits:</li><li>10,000 credits every month</li><li>About 500 new companies a month</li><li>3 sending mailboxes</li><li>CSV export, 5,000 rows a month</li></ul><a data-cta class="btn btn-white"></a></div>
+      <div class="step plan"><span class="label">Pro</span><div class="amt">$199<small>/ month</small></div><p>For teams that sell into many markets.</p><ul><li class="inc">All of Growth, higher limits:</li><li>24,000 credits every month</li><li>Up to 1,200 new companies a month</li><li>10 sending mailboxes</li><li>CSV export, 20,000 rows a month</li></ul><a data-cta class="btn btn-ink"></a></div>
+    </div>
+    <p class="price-note">Need more? Buy extra credits any time: 1,000 for $15 or 5,000 for $65, and they don't expire. Unused plan credits end with the month. 14-day refund on your first payment if you've used no more than 400 credits. See the <a href="/refund">Refund Policy</a>.</p>
+  </div>
+</section>
+
+<!-- BETA PROGRAM -->
 <section class="light founding" id="founding">
   <div class="wrap">
     <div class="found-card reveal">
       <div>
         <div class="found-l">
-          <span class="label">Founding member program</span>
-          <h2 class="h-l">Help shape Tracue. Get rewarded for life.</h2>
-          <p class="muted">We're inviting a small group of product teams to build Tracue with us before launch.</p>
+          <span class="label">Beta program</span>
+          <h2 class="h-l">Help shape Tracue.</h2>
+          <p class="muted">We're building with a small group of founders and sales teams. Come in early and tell us what's missing.</p>
         </div>
         <div class="perks">
-          <div class="perk"><span class="pn">50%</span><div><h5>Off your first year</h5><p>Locked-in founding pricing for as long as you stay.</p></div></div>
-          <div class="perk"><span class="pn">1:1</span><div><h5>A direct line to the founders</h5><p>Private channel, weekly builds, your feedback in the next release.</p></div></div>
-          <div class="perk"><span class="pn">Day 1</span><div><h5>First access to everything</h5><p>Alpha in December 2026, every new module before anyone else.</p></div></div>
+          <div class="perk"><span class="pn">Free</span><div><h5>Free to start. No card needed.</h5><p>Run your first scans and write your first emails.</p></div></div>
+          <div class="perk"><span class="pn">1:1</span><div><h5>A direct line to the team</h5><p>Write to hello@tracue.com; a person reads it.</p></div></div>
+          <div class="perk"><span class="pn">New</span><div><h5>Improvements every week</h5><p>What you ask for shapes what we build next.</p></div></div>
         </div>
       </div>
       <div class="found-r">
-        <span class="label">Founding seats</span>
-        <p class="h-m" style="margin-top:16px">Limited to the first <span class="accent">100 teams</span>.</p>
-        <div class="seats"><div class="bar"><i style="--w:27%"></i></div><div class="lbls"><span>Seats claimed</span><span>Closes at launch</span></div></div>
-        <a href="#waitlist" class="btn btn-white" style="margin-top:34px;align-self:flex-start">Apply for a seat <span class="arr">→</span></a>
+        <span class="label">Early seats</span>
+        <p class="h-m" style="margin-top:16px">Accounts are sent within <span class="accent">1 business day</span>.</p>
+        <div class="seats"><div class="bar"><i style="--w:100%"></i></div><div class="lbls"><span>Request today</span><span>Account within 1 business day</span></div></div>
+        <a data-cta class="btn btn-white" style="margin-top:34px;align-self:flex-start"></a>
       </div>
     </div>
   </div>
@@ -633,29 +698,30 @@ footer{background:var(--ink);padding:80px 0 40px;border-top:1px solid var(--line
   <div class="wrap faq-grid">
     <div class="reveal"><span class="label">FAQ</span><h2 class="h-l" style="margin-top:18px">Questions, answered.</h2></div>
     <div class="reveal">
-      <details open><summary>What exactly is Tracue?<span class="pm">+</span></summary><p>Tracue is a go-to-market intelligence platform. It helps companies that build products find the businesses and decision-makers who need what they've built, verify how to reach them, and start the conversation — all in one place.</p></details>
-      <details><summary>When can I use it?<span class="pm">+</span></summary><p>We started building in August 2026. A private alpha opens to design partners in December 2026, closed beta follows in early 2027, and v1.0 launches publicly in March 2027. Join the waitlist to get in early.</p></details>
-      <details><summary>How much will it cost?<span class="pm">+</span></summary><p>There will be a free tier, then usage-based plans — you pay for verified data you actually use, not for seats. Founding members get 50% off their first year, locked in.</p></details>
-      <details><summary>Where does the data come from?<span class="pm">+</span></summary><p>From publicly available sources, business registries and partner datasets, processed through our own clean-and-verify pipeline. We're transparent about sourcing and honor opt-out requests.</p></details>
-      <details><summary>Is it compliant with privacy laws?<span class="pm">+</span></summary><p>Privacy is a design principle for us, not an afterthought. Tracue is being built around GDPR and CCPA principles, with suppression lists, opt-out handling and clear data provenance.</p></details>
-      <details><summary>Can I become a design partner?<span class="pm">+</span></summary><p>Yes — that's exactly what the founding member program is for. Leave your email below and tell us a little about your product. We'll reach out personally.</p></details>
+      <details open><summary>What exactly is Tracue?<span class="pm">+</span></summary><p>A tool for founders and small sales teams. It shows which US companies have a reason to buy now, who to write to, and helps you write the first email.</p></details>
+      <details><summary>Can I use it now?<span class="pm">+</span></summary><p data-closed>Yes, it's in beta. Leave your work email and we send your account within 1 business day.</p><p data-open hidden>Yes. Create an account with your email; no card needed.</p></details>
+      <details><summary>How much does it cost?<span class="pm">+</span></summary><p>It is free to start. Starter is $39, Growth $89 and Pro $199 a month, billed monthly, and you can cancel any time. Paid plans open in early 2027.</p></details>
+      <details><summary>Where does the data come from?<span class="pm">+</span></summary><p>Company websites, public job postings, public filings and business registries, government tender sites, news, and public online communities and app stores. Company data includes <a href="https://www.peopledatalabs.com">PDL</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified by Tracue.</p></details>
+      <details><summary>Do you send emails for me?<span class="pm">+</span></summary><p>You do. Each email leaves your own mailbox when you press Send, with an unsubscribe line.</p></details>
+      <details><summary>Can someone ask to be removed?<span class="pm">+</span></summary><p>Yes. Anyone can use the unsubscribe link or write to <a href="mailto:hello@tracue.com">hello@tracue.com</a>.</p></details>
     </div>
   </div>
 </section>
 
 <!-- CTA -->
-<section class="cta" id="waitlist">
+<section class="cta" id="request">
   <div class="glow"></div>
   <div class="wrap cta-in reveal">
-    <span class="pill label"><span class="dot"></span>Waitlist open</span>
-    <h2 class="h-xl">Be first in line.</h2>
-    <p class="cta-sub">Get early access, founding member pricing and a front-row seat as we build. No spam — just launch news and the occasional build update.</p>
-    <form class="wl" id="wl" novalidate>
+    <span class="pill label"><span class="dot"></span>Now in beta</span>
+    <h2 class="h-xl">Who should you write to this week?</h2>
+    <p class="cta-sub" data-closed>Leave your work email and tell us what you sell. We'll send your account within 1 business day.</p>
+    <form class="req" id="req" novalidate data-closed>
       <input type="email" name="email" placeholder="Work email" required autocomplete="email" aria-label="Work email">
-      <input type="text" name="company" placeholder="Company or product" autocomplete="organization" aria-label="Company or product">
-      <button class="btn btn-white" type="submit">Join waitlist <span class="arr">→</span></button>
+      <input type="text" name="company" placeholder="What do you sell?" autocomplete="off" aria-label="What do you sell?">
+      <button data-cta class="btn btn-white" type="submit"></button>
     </form>
-    <p class="form-note" id="formNote" role="status"></p>
+    <p class="form-note" id="formNote" role="status" data-closed></p>
+    <a data-cta data-open class="btn btn-white cta-go" hidden></a>
   </div>
 </section>
 
@@ -666,22 +732,37 @@ footer{background:var(--ink);padding:80px 0 40px;border-top:1px solid var(--line
     <div class="foot">
       <div>
         <a href="#top" class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#FF7A00" stroke-width="2" stroke-dasharray="47 16" transform="rotate(-50 12 12)"/><circle cx="12" cy="12" r="4.2" fill="#FF7A00"/></svg>tracue</a>
-        <p>Go-to-market intelligence for teams that build products. Find, verify and reach the customers your product was built for.</p>
+        <p>Tracue shows founders and small sales teams who to contact, and why now.</p>
       </div>
-      <div><h6>Product</h6><ul><li><a href="#platform">Platform</a></li><li><a href="#engine">Data engine</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#founding">Early access</a></li></ul></div>
+      <div><h6>Product</h6><ul><li><a href="#how">How it works</a></li><li><a href="#what">What you get</a></li><li><a href="#engine">Under the hood</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
       <div><h6>Company</h6><ul><li><a href="#why">Why Tracue</a></li><li><a href="#faq">FAQ</a></li><li><a href="mailto:hello@tracue.com">Contact</a></li></ul></div>
-      <div><h6>Status</h6><ul><li>Founded Aug 2026</li><li>Alpha Dec 2026</li><li>Launch Mar 2027</li></ul></div>
+      <div><h6>Legal</h6><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/refund">Refunds</a></li></ul></div>
     </div>
     <div class="giant" aria-hidden="true">tracue</div>
-    <div class="legal"><span>© <span id="yr">2026</span> Tracue. All rights reserved.</span><span>Product previews are concepts and may change before launch.</span></div>
+    <div class="legal"><span>© <span id="yr">2026</span> IPAC Technology Company Limited. All rights reserved.</span><span>Example screens use made-up companies and people.</span></div>
   </div>
 </footer>
 
 <script>
-/* Waitlist: set WAITLIST_ENDPOINT to a form backend (e.g. Formspree) to collect sign-ups.
-   While empty, the form falls back to opening an email to hello@tracue.com. */
-const WAITLIST_ENDPOINT = "";
-const WAITLIST_EMAIL = "hello@tracue.com";
+/* Request form: set REQUEST_ENDPOINT to a form backend to collect requests.
+   While empty, the form opens an email to hello@tracue.com. */
+const REQUEST_ENDPOINT = "";
+const REQUEST_EMAIL = "hello@tracue.com";
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Sign-up switch: the only place for the main button's text and link.
+// When sign-up opens, set SIGNUP_OPEN to true.
+const SIGNUP_OPEN = false;
+const CTA = SIGNUP_OPEN
+  ? {label: 'Start free', href: 'https://app.tracue.com/signup'}
+  : {label: 'Request access', href: '#request'};
+document.querySelectorAll('[data-cta]').forEach(el => {
+  el.innerHTML = CTA.label + ' <span class="arr">→</span>';
+  if (el.tagName === 'A') el.href = CTA.href;
+});
+document.querySelectorAll('[data-closed]').forEach(el => el.hidden = SIGNUP_OPEN);
+document.querySelectorAll('[data-open]').forEach(el => el.hidden = !SIGNUP_OPEN);
 
 document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -695,9 +776,9 @@ menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu
 
 // reveal on scroll + counters
 const countUp = el => {
-  const end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), d = 1600;
+  const end = +el.dataset.count, dec = +(el.dataset.decimals || 0), suf = el.dataset.suffix || '', t0 = performance.now(), d = 1600;
   const tick = t => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.round(end * e) + suf; if (p < 1) requestAnimationFrame(tick); };
+    el.textContent = (end * e).toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec}) + suf; if (p < 1) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 };
 const io = new IntersectionObserver(es => es.forEach(e => {
@@ -709,7 +790,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 document.querySelectorAll('.reveal, #mock').forEach(el => io.observe(el));
 
 // typing effect in the mock search bar
-const phrases = ['raised in last 90 days', 'uses Stripe', 'new VP Sales', 'expanding to Vietnam'];
+const phrases = ['raised in last 90 days', 'new VP Sales', 'opening a new office', 'registered this month'];
 const typed = document.getElementById('typed');
 let pi = 0, ci = 0, del = false;
 (function type(){
@@ -761,22 +842,22 @@ let pi = 0, ci = 0, del = false;
   let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { init(); if (reduce) draw(); }, 150); });
 })();
 
-// waitlist form
-const form = document.getElementById('wl'), note = document.getElementById('formNote');
+// request form
+const form = document.getElementById('req'), note = document.getElementById('formNote');
 form.addEventListener('submit', async ev => {
   ev.preventDefault();
   const email = form.email.value.trim(), company = form.company.value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { note.className = 'form-note'; note.textContent = 'Please enter a valid work email.'; form.email.focus(); return; }
-  if (WAITLIST_ENDPOINT) {
+  if (REQUEST_ENDPOINT) {
     try {
-      const r = await fetch(WAITLIST_ENDPOINT, {method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body:JSON.stringify({email, company})});
+      const r = await fetch(REQUEST_ENDPOINT, {method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body:JSON.stringify({email, company})});
       if (!r.ok) throw new Error();
-      form.reset(); note.className = 'form-note ok'; note.textContent = "You're on the list. We'll be in touch before launch.";
-    } catch { note.className = 'form-note'; note.textContent = 'Something went wrong — please email ' + WAITLIST_EMAIL + '.'; }
+      form.reset(); note.className = 'form-note ok'; note.textContent = "Thanks. We'll email you your access.";
+    } catch { note.className = 'form-note'; note.textContent = 'Something went wrong — please email ' + REQUEST_EMAIL + '.'; }
   } else {
-    const body = encodeURIComponent(`Please add me to the Tracue waitlist.\n\nEmail: ${email}\nCompany/product: ${company}`);
-    window.location.href = `mailto:${WAITLIST_EMAIL}?subject=${encodeURIComponent('Tracue waitlist')}&body=${body}`;
-    note.className = 'form-note ok'; note.textContent = 'Opening your email app to confirm your spot…';
+    const body = encodeURIComponent(`Please send me access to Tracue.\n\nEmail: ${email}\nCompany/product: ${company}`);
+    window.location.href = `mailto:${REQUEST_EMAIL}?subject=${encodeURIComponent('Tracue access')}&body=${body}`;
+    note.className = 'form-note ok'; note.textContent = 'Opening your email app to send your request… If nothing opens, write to hello@tracue.com.';
   }
 });
 </script>
